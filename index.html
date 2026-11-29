@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BitForge</title>
+<!-- GUARD: keep these lines at the top of YOUR app's main page. They send anyone who hasn't entered to the login page. -->
+<script>
+  if (!(sessionStorage.getItem('bitforge_session') || localStorage.getItem('bitforge_session'))) {
+    location.replace('login.html');
+  }
+</script>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#07080D;color:#F2F4F8;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{width:min(520px,92vw);padding:32px;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:rgba(255,255,255,.04)}
+  h1{margin:0 0 6px;font-size:28px;letter-spacing:-.02em}
+  p{color:#8A93A6;margin:6px 0}
+  dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:20px 0;font-size:15px}
+  dt{color:#8A93A6} dd{margin:0;overflow-wrap:anywhere}
+  button{font:inherit;font-weight:600;padding:11px 18px;border:0;border-radius:10px;background:#F2F4F8;color:#07080D;cursor:pointer}
+  .ok{color:#5EEAD4}
+</style>
+</head>
+<body>
+<main>
+  <h1>BitForge</h1>
+  <p>You’re in. <strong>Replace this page with your own app</strong> and keep the guard script above.</p>
+  <dl id="info"></dl>
+  <button id="out">Sign out</button>
+</main>
+<script>
+  const s = JSON.parse(sessionStorage.getItem('bitforge_session') || localStorage.getItem('bitforge_session') || '{}');
+  const rows = [['Name', s.name], ['Role', s.role], ['Email', s.email], ['Category', s.category]].filter(r => r[1]);
+  const info = document.getElementById('info');
+  rows.forEach(([k, v]) => { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = v; info.append(dt, dd); });
+  // Staff only: ask the server to confirm the role (a browser copy of the session can be edited, the server check can't).
+  if (s.token) fetch('/api/me', { headers: { Authorization: 'Bearer ' + s.token } }).then(r => r.json()).then(d => {
+    const dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = 'Server check'; dd.textContent = d.ok ? 'Verified as ' + d.role : 'Not verified'; if (d.ok) dd.className = 'ok';
+    info.append(dt, dd);
+  }).catch(() => {});
+  document.getElementById('out').onclick = () => {
+    sessionStorage.removeItem('bitforge_session'); localStorage.removeItem('bitforge_session'); location.replace('login.html');
+  };
+</script>
+</body>
+</html>

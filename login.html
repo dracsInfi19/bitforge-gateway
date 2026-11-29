@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07080D;--glass:rgba(15,17,27,.62);--line:rgba(255,255,255,.11);--text:#F2F4F8;--muted:#8A93A6;--violet:#8B7CFF;--cyan:#5EEAD4;--red:#FF4D6D}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;display:flex;padding:28px 0}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+#flash{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0}
+#flash.err{background:radial-gradient(circle at center,transparent 28%,rgba(255,77,109,.38));animation:fl .65s ease-out}
+#flash.ok{background:radial-gradient(circle at center,rgba(94,234,212,.55),transparent 72%);animation:fl 1s ease-out}
+@keyframes fl{0%{opacity:1}100%{opacity:0}}
+.stage{position:relative;z-index:2;width:min(440px,92vw);perspective:1200px;margin:auto}
+.stage.shake{animation:shake .55s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(5px)}30%,50%,70%{transform:translateX(-11px)}40%,60%{transform:translateX(11px)}}
+.card{position:relative;padding:36px 32px 28px;border-radius:22px;background:var(--glass);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid var(--line);box-shadow:0 30px 90px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.07);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),rgba(139,124,255,.95),rgba(94,234,212,.4) 42%,transparent 72%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),rgba(139,124,255,.11),transparent 65%);pointer-events:none}
+.stage.leave .card{transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s,filter .9s;transform:scale(1.12);opacity:0;filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;margin-bottom:26px}
+h1{margin:0 0 6px;font-size:29px;line-height:1.15;letter-spacing:-.03em;font-weight:700;min-height:34px}
+.sub{margin:0 0 24px;color:var(--muted);font-size:15px}
+.field{margin-bottom:16px}
+label,.lbl{display:block;font-size:13px;font-weight:500;color:#B5BCCB;margin-bottom:6px}
+.inp{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04);transition:border-color .15s,box-shadow .15s}
+.inp:focus-within{border-color:var(--violet);box-shadow:0 0 0 4px rgba(139,124,255,.18)}
+.inp.bad{border-color:var(--red);box-shadow:0 0 0 4px rgba(255,77,109,.16)}
+input[type=text],input[type=email],input[type=password]{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--text);background:none;border:0;outline:0;padding:13px 14px}
+.hint{margin:6px 0 0;font-size:12.5px;color:#FF8FA3}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;margin:0}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:block;padding:9px 15px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:500;color:var(--muted);background:rgba(255,255,255,.03);cursor:pointer;transition:background .15s,color .15s,border-color .15s,transform .12s}
+.chip span:hover{color:var(--text);border-color:rgba(255,255,255,.25)}
+.chip input:checked+span{color:#07080D;background:#F2F4F8;border-color:#F2F4F8;transform:scale(1.04)}
+.chip input:focus-visible+span{outline:2px solid var(--cyan);outline-offset:2px}
+.chips.bad span{border-color:var(--red)}
+.go{width:100%;margin-top:14px;font:inherit;font-weight:600;font-size:15px;padding:14px;border:0;border-radius:12px;color:#07080D;cursor:pointer;background:radial-gradient(150px circle at var(--bx,50%) var(--by,50%),#fff,#C3C9D8);transition:transform .12s,box-shadow .25s}
+.go:hover{box-shadow:0 0 44px rgba(139,124,255,.5)}
+.go:active{transform:scale(.98)}
+.go:disabled{opacity:.65;cursor:progress}
+.msg{margin:14px 0 0;min-height:20px;font-size:14px;line-height:1.5;text-align:center}
+.msg.err{color:#FF8FA3}.msg.ok{color:var(--cyan)}
+.glitch{animation:gl .45s steps(2,end)}
+@keyframes gl{0%{text-shadow:3px 0 #ff4d6d,-3px 0 #5eead4;transform:translateX(-3px)}50%{text-shadow:-3px 0 #ff4d6d,3px 0 #5eead4;transform:translateX(3px)}100%{text-shadow:none;transform:none}}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.steps span{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);padding:5px 11px 5px 9px;border:1px solid var(--line);border-radius:999px;transition:color .3s,border-color .3s,background .3s}
+.steps span::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid var(--muted);transition:all .3s}
+.steps span.done{color:var(--text);border-color:rgba(94,234,212,.45);background:rgba(94,234,212,.08)}
+.steps span.done::before{background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.bar{height:3px;border-radius:2px;background:var(--line);overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--cyan));transition:width .55s cubic-bezier(.2,.8,.2,1)}
+.loc-note{margin:10px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
+.go{position:relative;overflow:hidden}
+.go[aria-disabled=true]{background:rgba(255,255,255,.13);color:#C4CAD8;box-shadow:none}
+.go[aria-disabled=true]:hover{box-shadow:none}
+.go.ready::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%);transform:translateX(-120%);animation:sheen 2.4s ease-in-out infinite}
+@keyframes sheen{to{transform:translateX(120%)}}
+.tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);margin-bottom:22px}
+.pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:9px;background:rgba(255,255,255,.1);transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+.tabs[data-m=staff] .pill{transform:translateX(100%)}
+.tab{position:relative;font:inherit;font-size:14px;font-weight:500;padding:10px;border:0;background:none;color:var(--muted);cursor:pointer;border-radius:9px;transition:color .2s}
+.tab[aria-selected=true]{color:var(--text)}
+.eye{font:inherit;font-size:13px;font-weight:500;color:var(--muted);background:none;border:0;padding:0 14px;height:44px;cursor:pointer}
+.eye:hover{color:var(--text)}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.inp :focus-visible{outline:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div id="flash" aria-hidden="true"></div>
+
+<div class="stage" id="stage">
+  <div class="card" id="card">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8B7CFF"/><stop offset="1" stop-color="#5EEAD4"/></linearGradient></defs><rect x="1" y="1" width="22" height="22" rx="6" fill="url(#g)"/><path d="M12 6v12M6 12h12" stroke="#07080D" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span id="brand"></span>
+    </div>
+    <h1 id="title"></h1>
+    <p class="sub" id="sub">Fill in your details, then press Enter.</p>
+
+    <div class="tabs" id="tabs" data-m="visitor" role="tablist" aria-label="Sign in as">
+      <i class="pill"></i>
+      <button class="tab" role="tab" id="t-visitor" aria-selected="true" type="button">Visitor</button>
+      <button class="tab" role="tab" id="t-staff" aria-selected="false" type="button">Admin / Developer</button>
+    </div>
+
+    <div id="visitor-pane">
+
+    <div class="steps" id="steps" aria-hidden="true"><span data-k="d">Details</span><span data-k="w">Category</span></div>
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+
+    <form id="form" novalidate>
+      <div class="field">
+        <label for="name">Full name</label>
+        <div class="inp"><input id="name" type="text" autocomplete="name"></div>
+        <p class="hint" id="e-name"></p>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <div class="inp"><input id="email" type="email" autocomplete="email" inputmode="email"></div>
+        <p class="hint" id="e-email"></p>
+      </div>
+      <div class="field">
+        <span class="lbl" id="cat-lbl">Who is using it?</span>
+        <div class="chips" id="cats" role="radiogroup" aria-labelledby="cat-lbl"></div>
+        <p class="hint" id="e-cat"></p>
+      </div>
+
+      <p class="loc-note">When you press Enter, your browser will ask for your location. It’s required to enter. <span id="brand2"></span> also records your IP address and device details for security.</p>
+
+      <input class="trap" id="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="go" id="go" type="submit"></button>
+      <p class="msg" id="msg" role="alert" aria-live="polite"></p>
+    </form>
+    </div>
+
+    <div id="staff-pane" hidden>
+      <form id="staff-form" novalidate>
+        <div class="field">
+          <label for="sid">User ID</label>
+          <div class="inp"><input id="sid" type="text" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+          <p class="hint" id="e-sid"></p>
+        </div>
+        <div class="field">
+          <label for="spw">Password</label>
+          <div class="inp">
+            <input id="spw" type="password" autocomplete="current-password">
+            <button class="eye" id="eye" type="button" aria-label="Show password" aria-pressed="false">Show</button>
+          </div>
+          <p class="hint" id="e-spw"></p>
+        </div>
+        <p class="loc-note">For admins and developers only. Sign-ins are logged with your IP address and device for security.</p>
+        <button class="go ready" id="sgo" type="submit">Sign in</button>
+        <p class="msg" id="smsg" role="alert" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============ SETTINGS: edit these to fit your project ============ */
+const CONFIG = {
+  brand: 'BitForge',                                          // name shown on the page
+  appUrl: 'index.html',                                       // the page to open after entry (your app's main page)
+  categories: ['Student', 'Faculty', 'Engineer', 'Recruiter', 'Other'], // "Who is using it?" options (keep in sync with api/visit.js)
+  mode: 'api',                                                // 'api' = save to your server (/api/visit) | 'demo' = save in this browser only
+  endpoint: '/api/visit',
+  staffEndpoint: '/api/staff-login',                          // admin / developer sign-in
+  keepSession: false                                          // false = ask again in each new browser session; true = stay signed in
+};
+const SESSION_KEY = 'bitforge_session', PROFILE_KEY = 'bitforge_profile', VISITS_KEY = 'bitforge_visits';
+/* ================================================================== */
+
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('brand').textContent = $('brand2').textContent = CONFIG.brand;
+$('go').textContent = 'Enter ' + CONFIG.brand;
+document.title = 'Welcome · ' + CONFIG.brand;
+if (localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY)) location.replace(CONFIG.appUrl);
+
+/* ---------- Interactive background ---------- */
+const cv = $('bg'), ctx = cv.getContext('2d');
+const NORMAL = [139,124,255], RED = [255,77,109], OK = [94,234,212];
+let W, H, P = [], waves = [], pull = 0, tint = NORMAL.slice(), target = NORMAL, tintTimer;
+const mouse = { x: -999, y: -999, on: false };
+function mk() {
+  const a = Math.random() * 6.283, s = .15 + Math.random() * .35;
+  return { x: Math.random() * W, y: Math.random() * H, vx: Math.cos(a) * s, vy: Math.sin(a) * s, ex: 0, ey: 0, r: 1 + Math.random() * 1.6 };
+}
+function resize() {
+  const d = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+  const n = Math.min(120, Math.floor(W * H / 13000));
+  while (P.length < n) P.push(mk());
+  P.length = n;
+}
+function shock(x, y, col, power) { waves.push({ x, y, r: 0, c: col.join(','), p: power }); }
+function tintTo(col, ms) { target = col; clearTimeout(tintTimer); tintTimer = setTimeout(() => target = NORMAL, ms); }
+function center() { const r = $('stage').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
+function frame() {
+  ctx.clearRect(0, 0, W, H);
+  for (let i = 0; i < 3; i++) tint[i] += (target[i] - tint[i]) * .08;
+  const c = tint.map(Math.round).join(','), maxR = Math.max(W, H);
+  if (mouse.on) {
+    const g = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 240);
+    g.addColorStop(0, 'rgba(' + c + ',.17)'); g.addColorStop(1, 'rgba(' + c + ',0)');
+    ctx.fillStyle = g; ctx.fillRect(mouse.x - 240, mouse.y - 240, 480, 480);
+  }
+  waves = waves.filter(w => w.r < maxR * .9);
+  for (const w of waves) {
+    w.r += 16; ctx.beginPath(); ctx.arc(w.x, w.y, w.r, 0, 6.283);
+    ctx.strokeStyle = 'rgba(' + w.c + ',' + Math.max(0, .6 - w.r / (maxR * 1.4)) + ')';
+    ctx.lineWidth = 1.5 + w.p * 2.5; ctx.stroke();
+  }
+  const cx = W / 2, cy = H / 2;
+  for (const p of P) {
+    for (const w of waves) {
+      const dx = p.x - w.x, dy = p.y - w.y, d = Math.hypot(dx, dy) || 1;
+      if (Math.abs(d - w.r) < 24) { const k = 3.2 * w.p / d; p.ex += dx * k; p.ey += dy * k; }
+    }
+    if (pull) { const dx = cx - p.x, dy = cy - p.y, d = Math.hypot(dx, dy) || 1; p.ex += dx / d * .9; p.ey += dy / d * .9; }
+    if (mouse.on) { p.ex += (mouse.x - p.x) * .00012; p.ey += (mouse.y - p.y) * .00012; }
+    p.ex *= .94; p.ey *= .94; p.x += p.vx + p.ex; p.y += p.vy + p.ey;
+    if (p.x < -10) p.x = W + 10; else if (p.x > W + 10) p.x = -10;
+    if (p.y < -10) p.y = H + 10; else if (p.y > H + 10) p.y = -10;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fillStyle = 'rgba(' + c + ',.85)'; ctx.fill();
+  }
+  ctx.lineWidth = 1;
+  for (let i = 0; i < P.length; i++) {
+    for (let j = i + 1; j < P.length; j++) {
+      const d = Math.hypot(P[i].x - P[j].x, P[i].y - P[j].y);
+      if (d < 130) { ctx.strokeStyle = 'rgba(' + c + ',' + (1 - d / 130) * .26 + ')'; ctx.beginPath(); ctx.moveTo(P[i].x, P[i].y); ctx.lineTo(P[j].x, P[j].y); ctx.stroke(); }
+    }
+    if (mouse.on) {
+      const d = Math.hypot(P[i].x - mouse.x, P[i].y - mouse.y);
+      if (d < 180) { ctx.strokeStyle = 'rgba(' + c + ',' + (1 - d / 180) * .65 + ')'; ctx.beginPath(); ctx.moveTo(P[i].x, P[i].y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
+    }
+  }
+  if (!reduce) requestAnimationFrame(frame);
+}
+addEventListener('resize', resize);
+resize(); frame();
+
+/* ---------- Pointer: cursor glow, card light, 3D tilt ---------- */
+addEventListener('pointermove', e => {
+  mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = true;
+  const card = $('card'), r = card.getBoundingClientRect();
+  card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+  card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+  if (!reduce) {
+    card.style.setProperty('--ry', ((e.clientX / W - .5) * 9).toFixed(2) + 'deg');
+    card.style.setProperty('--rx', ((e.clientY / H - .5) * -9).toFixed(2) + 'deg');
+  }
+});
+document.addEventListener('pointerleave', () => { mouse.on = false; $('card').style.setProperty('--rx', '0deg'); $('card').style.setProperty('--ry', '0deg'); });
+cv.addEventListener('pointerdown', e => shock(e.clientX, e.clientY, tint.map(Math.round), .5));
+$('go').addEventListener('pointermove', e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty('--bx', (e.clientX - r.left) + 'px');
+  e.currentTarget.style.setProperty('--by', (e.clientY - r.top) + 'px');
+});
+$('form').addEventListener('input', () => { const [x, y] = center(); shock(x, y, NORMAL, .15); });
+
+/* ---------- Reactions ---------- */
+function flash(kind) { const f = $('flash'); f.className = ''; void f.offsetWidth; f.className = kind; }
+function reactError(m = $('msg')) {
+  const [x, y] = center(), s = $('stage');
+  tintTo(RED, 1200); shock(x, y, RED, 1); setTimeout(() => shock(x, y, RED, .6), 140); flash('err');
+  s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake');
+  m.classList.remove('glitch'); void m.offsetWidth; m.classList.add('glitch');
+}
+function reactSuccess() {
+  const [x, y] = center(); tintTo(OK, 3200); pull = 1;
+  setTimeout(() => {
+    pull = 0; shock(x, y, OK, 1.7); setTimeout(() => shock(x, y, OK, 1.1), 130);
+    flash('ok'); $('stage').classList.add('leave');
+  }, 650);
+}
+function scramble(el, text) {
+  if (reduce) { el.textContent = text; return; }
+  const set = '!<>-_[]{}=+*^?#01'; let f = 0; const total = 18;
+  const id = setInterval(() => {
+    el.textContent = [...text].map((ch, i) => i < f * text.length / total || ch === ' ' ? ch : set[Math.random() * set.length | 0]).join('');
+    if (++f > total) { clearInterval(id); el.textContent = text; }
+  }, 26);
+}
+scramble($('title'), 'Who’s using ' + CONFIG.brand + '?');
+
+/* ---------- Categories ---------- */
+CONFIG.categories.forEach(c => {
+  const l = document.createElement('label'); l.className = 'chip';
+  const i = document.createElement('input'); i.type = 'radio'; i.name = 'cat'; i.value = c;
+  const s = document.createElement('span'); s.textContent = c;
+  l.append(i, s); $('cats').appendChild(l);
+});
+try {
+  const saved = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null');
+  if (saved) {
+    $('name').value = saved.name || ''; $('email').value = saved.email || '';
+    const r = [...document.querySelectorAll('input[name=cat]')].find(x => x.value === saved.category); if (r) r.checked = true;
+  }
+} catch {}
+
+/* ---------- Device and location detection ---------- */
+function detectDevice() {
+  const n = navigator, ua = n.userAgent, c = n.connection || {}, uad = n.userAgentData;
+  return {
+    os: /Windows/.test(ua) ? 'Windows' : /Android/.test(ua) ? 'Android' : /iPhone|iPad|iPod/.test(ua) ? 'iOS' : /Mac OS X/.test(ua) ? 'macOS' : /Linux/.test(ua) ? 'Linux' : 'Unknown OS',
+    browser: /Edg\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /Chrome\//.test(ua) ? 'Chrome' : /Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : 'Unknown browser',
+    type: /iPad|Tablet/.test(ua) ? 'Tablet' : /Mobi|Android|iPhone/.test(ua) ? 'Mobile' : 'Desktop',
+    platform: n.platform || null,
+    brands: uad && uad.brands ? uad.brands.map(b => b.brand + ' ' + b.version) : null,
+    screen: screen.width + '×' + screen.height,
+    viewport: innerWidth + '×' + innerHeight,
+    pixelRatio: devicePixelRatio || 1,
+    colorDepth: screen.colorDepth,
+    language: n.language,
+    languages: n.languages ? [...n.languages] : null,
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    tzOffsetMin: new Date().getTimezoneOffset(),
+    cores: n.hardwareConcurrency || null,
+    memoryGB: n.deviceMemory || null,
+    touch: n.maxTouchPoints > 0,
+    online: n.onLine,
+    cookies: n.cookieEnabled,
+    doNotTrack: n.doNotTrack || null,
+    connection: c.effectiveType ? { type: c.effectiveType, downlinkMbps: c.downlink, rttMs: c.rtt, saveData: !!c.saveData } : null,
+    clientTime: new Date().toISOString()
+  };
+}
+const okName = () => $('name').value.trim().length >= 2;
+const okEmail = () => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('email').value.trim());
+const okCat = () => !!document.querySelector('input[name=cat]:checked');
+
+function updateProgress() {
+  const s = { d: okName() && okEmail(), w: okCat() };
+  document.querySelectorAll('#steps [data-k]').forEach(el => el.classList.toggle('done', s[el.dataset.k]));
+  $('bar').style.width = (Object.values(s).filter(Boolean).length / 2 * 100) + '%';
+  const ready = s.d && s.w, go = $('go');
+  go.classList.toggle('ready', ready); go.setAttribute('aria-disabled', String(!ready));
+  if (!go.dataset.busy) go.textContent = ready ? 'Enter ' + CONFIG.brand : 'Complete your details';
+}
+['input', 'change'].forEach(ev => $('form').addEventListener(ev, updateProgress));
+updateProgress();
+
+/* Asks the browser for the visitor's location. Resolves with the position, or rejects with a message explaining why it failed. */
+function getLocation() {
+  return new Promise((resolve, reject) => {
+    if (!navigator.geolocation || !window.isSecureContext) {
+      return reject(new Error('Location isn’t available on this page. Open the site on its secure https link (or localhost) and try again.'));
+    }
+    navigator.geolocation.getCurrentPosition(
+      pos => resolve({ lat: +pos.coords.latitude.toFixed(5), lng: +pos.coords.longitude.toFixed(5), accuracyM: Math.round(pos.coords.accuracy), at: Date.now() }),
+      err => reject(new Error(
+        err.code === 1 ? 'Location access was blocked, so we can’t let you in. ' + CONFIG.brand + ' needs your location to enter. Click the lock icon beside the address bar, set Location to Allow, then press Enter again.'
+        : err.code === 3 ? 'Finding your location took too long. Check your connection, then press Enter again.'
+        : 'Your device couldn’t work out where you are. Turn on location services (GPS or Wi-Fi), then press Enter again.')),
+      { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 }
+    );
+  });
+}
+
+/* ---------- Validation ---------- */
+function clearErrors() {
+  ['name', 'email'].forEach(k => { $('e-' + k).textContent = ''; $(k).closest('.inp').classList.remove('bad'); });
+  $('e-cat').textContent = ''; $('cats').classList.remove('bad');
+  $('msg').textContent = ''; $('msg').className = 'msg';
+}
+function validate() {
+  clearErrors();
+  let ok = true, first = null;
+  const bad = (k, t) => { $('e-' + k).textContent = t; $(k).closest('.inp').classList.add('bad'); ok = false; first = first || $(k); };
+  if (!okName()) bad('name', 'Enter your full name.');
+  if (!okEmail()) bad('email', 'Enter a valid email, like name@example.com.');
+  if (!okCat()) { $('e-cat').textContent = 'Choose who is using ' + CONFIG.brand + '.'; $('cats').classList.add('bad'); ok = false; }
+  if (first) first.focus();
+  return ok;
+}
+
+/* ---------- Save the visit, then enter the app ---------- */
+async function record(payload) {
+  if (CONFIG.mode === 'api' && location.protocol !== 'file:') {
+    const r = await fetch(CONFIG.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.message || 'Couldn’t record your visit. Try again.');
+    return d; // { ok: true, visitId }
+  }
+  /* demo: log stays in this browser only */
+  const id = crypto.randomUUID ? crypto.randomUUID() : String(Date.now());
+  const log = JSON.parse(localStorage.getItem(VISITS_KEY) || '[]'); log.push({ visitId: id, ...payload });
+  localStorage.setItem(VISITS_KEY, JSON.stringify(log.slice(-200)));
+  return { ok: true, visitId: id, demo: true };
+}
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!validate()) { reactError(); return; }
+  const btn = $('go');
+  btn.dataset.busy = '1'; btn.disabled = true;
+  const name = $('name').value.trim(), email = $('email').value.trim().toLowerCase(), category = document.querySelector('input[name=cat]:checked').value;
+  try {
+    btn.textContent = 'Allow location in the prompt…';
+    const location_ = await getLocation();               // browser shows its own permission prompt here
+    const [x, y] = center(); tintTo(OK, 1600); shock(x, y, OK, .9);
+    btn.textContent = 'Checking in…';
+    const res = await record({ name, email, category, consent: true, website: $('website').value, device: detectDevice(), location: location_, page: location.href, referrer: document.referrer || null });
+    (CONFIG.keepSession ? localStorage : sessionStorage).setItem(SESSION_KEY, JSON.stringify({ role: 'Visitor', visitId: res.visitId, name, email, category, at: Date.now() }));
+    localStorage.setItem(PROFILE_KEY, JSON.stringify({ name, email, category }));
+    $('msg').className = 'msg ok';
+    $('msg').textContent = res.demo ? 'You’re in. Demo mode: this visit was saved in this browser only, not in your database. Deploy to Vercel to save it to Supabase.' : 'You’re in. Opening ' + CONFIG.brand + '…';
+    btn.textContent = 'Welcome, ' + name.split(' ')[0];
+    reactSuccess();
+    setTimeout(() => location.replace(CONFIG.appUrl), res.demo ? 4500 : 1700);
+  } catch (err) {
+    $('msg').className = 'msg err'; $('msg').textContent = err.message || 'Something went wrong. Try again.';
+    delete btn.dataset.busy; btn.disabled = false; updateProgress();
+    reactError();
+  }
+});
+
+/* ---------- Admin / Developer sign-in ---------- */
+function setArea(a) {
+  const staff = a === 'staff';
+  $('tabs').dataset.m = a;
+  $('t-visitor').setAttribute('aria-selected', String(!staff));
+  $('t-staff').setAttribute('aria-selected', String(staff));
+  $('visitor-pane').hidden = staff; $('staff-pane').hidden = !staff;
+  $('sub').textContent = staff ? 'For admins and developers.' : 'Fill in your details, then press Enter.';
+  scramble($('title'), staff ? 'Staff sign in' : 'Who’s using ' + CONFIG.brand + '?');
+  $('msg').textContent = ''; $('smsg').textContent = '';
+  setTimeout(() => $(staff ? 'sid' : 'name').focus(), 60);
+}
+$('t-visitor').onclick = () => setArea('visitor');
+$('t-staff').onclick = () => setArea('staff');
+$('eye').onclick = () => {
+  const show = $('spw').type === 'password';
+  $('spw').type = show ? 'text' : 'password';
+  $('eye').textContent = show ? 'Hide' : 'Show';
+  $('eye').setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+  $('eye').setAttribute('aria-pressed', String(show));
+};
+$('staff-form').addEventListener('input', () => { const [x, y] = center(); shock(x, y, NORMAL, .15); });
+$('staff-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const id = $('sid').value.trim(), pw = $('spw').value, m = $('smsg'), btn = $('sgo');
+  ['sid', 'spw'].forEach(k => { $('e-' + k).textContent = ''; $(k).closest('.inp').classList.remove('bad'); });
+  m.textContent = ''; m.className = 'msg';
+  let ok = true;
+  if (!id) { $('e-sid').textContent = 'Enter your user ID.'; $('sid').closest('.inp').classList.add('bad'); ok = false; }
+  if (!pw) { $('e-spw').textContent = 'Enter your password.'; $('spw').closest('.inp').classList.add('bad'); ok = false; }
+  if (!ok) { reactError(m); return; }
+  btn.disabled = true; btn.textContent = 'Signing in…';
+  try {
+    if (CONFIG.mode !== 'api' || location.protocol === 'file:') throw new Error('Staff sign-in works on the deployed site only. It can’t run from a local file.');
+    const r = await fetch(CONFIG.staffEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ userId: id, password: pw }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.message || 'Sign-in failed. Try again.');
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify({ role: d.user.role, userId: d.user.id, name: d.user.id, token: d.token, at: Date.now() }));
+    $('spw').value = '';
+    m.className = 'msg ok'; m.textContent = 'Welcome, ' + d.user.role + '. Opening ' + CONFIG.brand + '…';
+    btn.textContent = 'Signed in';
+    reactSuccess();
+    setTimeout(() => location.replace(CONFIG.appUrl), 1700);
+  } catch (err) {
+    m.className = 'msg err'; m.textContent = err.message || 'Something went wrong. Try again.';
+    btn.disabled = false; btn.textContent = 'Sign in';
+    reactError(m);
+  }
+});
+</script>
+</body>
+</html>
